@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+    <title>Ruleta de Descuentos</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="loader" id="loader">
+        <img src="img/logo-chorlito.png" alt="Chorlito logo">
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>🎉 Ruleta de Descuentos</h1>
+            <p>Completá el formulario, recibí tu código y hacé girar la ruleta. ¡Un giro por persona!</p>
+        </header>
+
+        <section id="form-section" class="card">
+            <h2>Datos del participante</h2>
+            <form id="lead-form" autocomplete="on">
+                <div class="grid">
+                    <label>Nombre
+                        <input name="firstName" required />
+                    </label>
+                    <label>Apellido
+                        <input name="lastName" required />
+                    </label>
+                    <label>Email
+                        <input type="email" name="email" required />
+                    </label>
+                    <label>Teléfono
+                        <input name="phone" required />
+                    </label>
+                    <label>Ciudad
+                        <input name="city" required />
+                    </label>
+                    <label>Provincia/Estado
+                        <input name="state" required />
+                    </label>
+                </div>
+                <button type="submit" class="btn">Enviar y habilitar ruleta</button>
+                <p id="form-msg" class="muted"></p>
+            </form>
+        </section>
+
+        <section id="wheel-section" class="card hidden">
+            <h2>¡Hacé girar la ruleta!</h2>
+            <div class="wheel-wrap">
+                <div class="pointer" aria-hidden="true">▼</div>
+                <div id="wheel" class="wheel">
+                    <!-- 4 iconos que giran con la ruleta -->
+                    <img src="/iconos/MakiDoctor.svg" alt="Estetoscopio" class="wicon q1">
+                    <img src="/iconos/HugeiconsDiscount.svg" alt="Descuento" class="wicon q2">
+                    <img src="/iconos/MakiDoctor.svg" alt="Estetoscopio" class="wicon q3">
+                    <img src="/iconos/HugeiconsDiscount.svg" alt="Descuento" class="wicon q4">
+                </div>
+            </div>
+            <button id="spin-btn" class="btn">Girar</button>
+            <p id="wheel-msg" class="muted"></p>
+        </section>
+
+        <section id="result-section" class="card hidden">
+            <div id="result" class="result"></div>
+            <button id="reset-btn" class="btn outline">Volver al inicio</button>
+        </section>
+
+        <footer class="footer-links">
+  <a href="https://chorlito.empretienda.com.ar" target="_blank" rel="noopener" aria-label="Sitio web Chorlito">
+    <img src="/iconos/StreamlinePlumpWeb.svg" alt="Web" class="ico">
+  </a>
+  <a href="mailto:consultas@chorlito.com.ar" aria-label="Enviar correo a Chorlito">
+    <img src="/iconos/MaterialSymbolsMail.svg" alt="Correo" class="ico">
+  </a>
+  <a href="https://instagram.com/chorlito" target="_blank" rel="noopener" aria-label="Instagram de Chorlito">
+    <img src="/iconos/MdiInstagram.svg" alt="Instagram" class="ico">
+  </a>
+  <small>© <span id="year"></span> Chorlito</small>
+</footer>
+
+
+    </main>
+
+    <script>
+  window.APP_CONFIG = {
+    WEB_APP_URL: "https://script.google.com/macros/s/AKfycbysI501Cje8zt6spkudPWPXdaLtlb8ev5iMi9LZ8RUISUhTsPF73weqxPrAyP6vMGWUdA/exec",
+    STORE_NAME: "Chorlito",
+    OWNER_EMAIL: "chorlitoadm@gmail.com"
+  };
+</script>
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => loader.classList.add('fade'), 2000); // 2 segundos
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
